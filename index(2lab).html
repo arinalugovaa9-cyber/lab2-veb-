@@ -1,0 +1,388 @@
+<!DOCTYPE html> 
+<html lang="ru"> 
+<head> 
+
+  <meta charset="UTF-8" />
+  <!-- Кодировка страницы -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Адаптация под телефоны и планшеты -->
+
+  <title>Игра: 9 локаций</title>
+  
+
+  <style>
+    
+
+    * {
+      box-sizing: border-box;
+
+      margin: 0;
+      /* внешние отступы */
+
+      padding: 0;
+      /* внутренние отступы */
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* Шрифт страницы */
+
+      background-color: #322922;
+      /* Цвет фона */
+
+      padding: 10px;
+      /* Отступы внутри страницы */
+    }
+
+    /* ================= КОНТЕЙНЕР ИГРЫ ================= */
+
+    .game-container {
+
+      display: flex;
+      /* Включаем FLEX */
+
+      flex-wrap: wrap;
+      /* Перенос блоков на новую строку */
+
+      gap: 15px;
+      /* Расстояние между карточками */
+
+      justify-content: center;
+      /* Центрируем карточки */
+
+      max-width: 1000px;
+      /* Максимальная ширина */
+
+      margin: 0 auto;
+      /* Центрируем контейнер */
+    }
+
+    /* ================= КАРТОЧКА ЛОКАЦИИ ================= */
+
+    .location-card {
+
+      width: calc(33.333% - 10px);
+      /* 3 карточки в строке */
+
+      aspect-ratio: 1 / 1;
+      /* Карточка квадратная */
+
+      background: rgb(98, 133, 89);
+      /* Белый фон */
+
+      border-radius: 12px;
+      /* Закругление углов */
+
+      overflow: hidden;
+      /* Скрываем всё лишнее */
+
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      /* Тень карточки */
+
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      /* Плавная анимация */
+
+      cursor: pointer;
+
+      display: flex;
+      /* FLEX внутри карточки */
+
+      flex-direction: column;
+      /* Элементы сверху вниз */
+
+      text-decoration: none;
+      /* подчеркивание ссылки */
+
+      color: inherit;
+      /* Наследуем цвет текста */
+    }
+
+    /* ================= ЭФФЕКТ ПРИ НАВЕДЕНИИ ================= */
+
+    .location-card:hover {
+
+      transform: translateY(-5px);
+      /* Карточка поднимается вверх */
+
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      /* Усиленная тень */
+    }
+
+    /* ================= КАРТИНКА ================= */
+
+    .location-image {
+
+      width: 100%;
+      /* Картинка на всю ширину */
+
+      height: 50%;
+      /* Высота картинки */
+
+      object-fit: cover;
+      /* Картинка заполняет область */
+
+      border-bottom: 2px solid #0b2c17;
+      /* Линия под картинкой */
+    }
+
+    /* ================= ОПИСАНИЕ ================= */
+
+    .location-description {
+
+      padding: 12px;
+      /* Внутренний отступ */
+
+      font-size: 14px;
+      /* Размер текста */
+
+      line-height: 1.4;
+      /* Межстрочный интервал */
+
+      color: #333;
+      /* Цвет текста */
+
+      flex-grow: 1;
+      /* Блок занимает оставшееся место */
+
+      display: flex;
+      /* FLEX */
+
+      align-items: center;
+      /* Центр по вертикали */
+
+      justify-content: center;
+      /* Центр по горизонтали */
+
+      text-align: center;
+      /* Текст по центру */
+    }
+
+    /* ================= АДАПТАЦИЯ ПОД ПЛАНШЕТ ================= */
+
+    max-width: 768px {
+
+      .location-card {
+
+        width: calc(50% - 10px);
+        /* 2 карточки в строке */
+      }
+    }
+
+    /* ================= АДАПТАЦИЯ ПОД ТЕЛЕФОН ================= */
+
+    max-width: 480px {
+
+      .location-card {
+
+        width: 100%;
+        /* 1 карточка в строке */
+      }
+    }
+
+  </style>
+</head>
+
+<body> <!-- Видимая часть сайта -->
+
+  <!-- Заголовок страницы -->
+  <h1 style="text-align:center; margin-bottom: 30px; color: #000000;">
+
+    Игра: 9 Локаций
+
+  </h1>
+
+  <!-- Контейнер со всеми локациями -->
+  <div class="game-container">
+
+    <!--
+
+
+ЛОКАЦИЯ 1 ================= -->
+
+    <div class="location-card">
+
+      <!-- Картинка -->
+      <img 
+        src="forest.webp" 
+        width="300" 
+        height="200"
+        alt="Локация 1"
+        class="location-image"
+      >
+
+      <!-- Описание -->
+      <div class="location-description">
+
+        Древний лес с таинственными тропами. Здесь начинается ваше приключение.
+
+      </div>
+
+    </div>
+
+    <!-- ================= ЛОКАЦИЯ 2 ================= -->
+    <!-- Это ссылка на другую страницу -->
+
+    <a href="location2.html" class="location-card">
+
+      <img
+        src="болото.jpg"
+        width="300" 
+        height="200"
+        alt="Локация 2"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Болотная топь. По слухам тут пропадают молодые девушки.
+
+      </div>
+
+    </a>
+
+    <!-- ================= ЛОКАЦИЯ 3 ================= -->
+
+    <div class="location-card">
+
+      <img
+        src="кладбище.webp"
+        width="300" 
+        height="200"
+        alt="Локация 3"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Старое кладбище. Попробуй нарушить покой здесь лежащих.
+
+      </div>
+
+    </div>
+
+    <!-- ================= ЛОКАЦИЯ 4 ================= -->
+
+    <a href="location4.html" class="location-card">
+
+      <img
+        src="монстры.avif"
+        width="300" 
+        height="200"
+        alt="Локация 4"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Гнездо монстров. Быть может они знают где находится клад.
+
+      </div>
+
+    </a>
+
+    <!-- ================= ЛОКАЦИЯ 5 ================= -->
+
+    <a href="location5.html" class="location-card">
+
+      <img
+        src="лагерь разбойников.avif"
+        width="300" 
+        height="200"
+        alt="Локация 5"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Лагерь разбойников. Кто знает какие опасные преступники тут разместились.
+
+      </div>
+
+    </a>
+
+    <!-- ================= ЛОКАЦИЯ 6 ================= -->
+
+    <a href="location6.html" class="location-card">
+
+      <img
+        src="хижина охотника.webp"
+        width="300" 
+        height="200"
+        alt="Локация 6"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Хижина охотника. Опасен если тебя можно сохранить как трофей.
+
+      </div>
+
+    </a>
+
+    <!-- ================= ЛОКАЦИЯ 7 ================= -->
+
+    <div class="location-card">
+
+      <img
+        src="бухта русалок.webp"
+        width="300" 
+        height="200"
+        alt="Локация 7"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Бухта русалок. Только не ведись на их пение.
+
+      </div>
+
+    </div>
+
+    <!-- ================= ЛОКАЦИЯ 8 ================= -->
+
+    <a href="location8.html" class="location-card">
+
+      <img
+        src="водопад.webp"
+        width="300" 
+        height="200"
+        alt="Локация 8"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Водопад сладких грез. Последний в мире водопад, который исцеляет раны.
+
+      </div>
+
+    </a>
+
+    <!-- ================= ЛОКАЦИЯ 9 ================= -->
+
+    <div class="location-card">
+
+      <img
+        src="клад.avif"
+        width="300" 
+        height="200"
+        alt="Локация 9"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        То ради чего ты - путник старался. Пусть золото не испортит тебя.
+
+      </div>
+
+    </div>
+
+  </div> <!-- Конец контейнера -->
+
+</body>
+
+</html> =================

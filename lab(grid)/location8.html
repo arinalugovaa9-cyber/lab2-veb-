@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+  <!-- Кодировка страницы -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Адаптация под мобильные устройства -->
+
+  <title>Игра: Водопад грез активен</title>
+
+  <style>
+
+    /* ================= ОБЩИЕ НАСТРОЙКИ ================= */
+
+    *{
+
+      box-sizing: border-box;
+      /* Размер элемента включает border и padding */
+
+      margin: 0;
+      /* Убираем внешние отступы */
+
+      padding: 0;
+      /* Убираем внутренние отступы */
+    }
+
+    body{
+
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* Шрифт страницы */
+
+      background-color: #16341b;
+      /* Цвет фона */
+
+      padding: 20px;
+      /* Отступы внутри страницы */
+    }
+
+    /* ================= ЗАГОЛОВОК ================= */
+
+    h1{
+
+      text-align: center;
+      /* Текст по центру */
+
+      margin-bottom: 30px;
+      /* Отступ снизу */
+
+      color: black;
+    }
+
+    /* ================= GRID КОНТЕЙНЕР ================= */
+
+    .game-container{
+
+      display: grid;
+      /* Включаем GRID */
+
+      grid-template-columns: repeat(3, 1fr);
+      /* 3 одинаковые колонки */
+
+      gap: 15px;
+      /* Расстояние между карточками */
+
+      max-width: 1200px;
+      /* Максимальная ширина контейнера */
+
+      margin: 0 auto;
+      /* Центрирование контейнера */
+    }
+
+    /* ================= КАРТОЧКА ================= */
+
+    .location-card{
+
+      aspect-ratio: 1 / 1;
+      /* Карточка квадратная */
+
+      background-color: rgb(92, 118, 84);
+      /* Цвет карточки */
+
+      border-radius: 12px;
+      /* Скругление углов */
+
+      overflow: hidden;
+      /* Скрываем всё лишнее */
+
+      text-decoration: none;
+      /* Убираем подчеркивание */
+
+      color: inherit;
+      /* Наследуем цвет текста */
+
+      cursor: pointer;
+
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      /* Тень карточки */
+
+      transition: 0.3s;
+      /* Плавная анимация */
+
+      display: grid;
+      /* GRID внутри карточки */
+
+      grid-template-rows: 60% 40%;
+      /* Верх = изображение, низ = текст */
+    }
+
+    /* ================= ЭФФЕКТ ПРИ НАВЕДЕНИИ ================= */
+
+    .location-card:hover{
+
+      transform: translateY(-5px);
+      /* Карточка поднимается */
+
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      /* Тень усиливается */
+    }
+
+    /* ================= КАРТИНКА ================= */
+
+    .location-image{
+
+      width: 100%;
+      /* Ширина картинки */
+
+      height: 100%;
+      /* Высота картинки */
+
+      object-fit: cover;
+      /* Картинка заполняет область */
+
+      border-bottom: 2px solid #153418;
+      /* Линия под изображением */
+    }
+
+    /* ================= ОПИСАНИЕ ================= */
+
+    .location-description{
+
+      padding: 12px;
+      /* Внутренний отступ */
+
+      font-size: 14px;
+      /* Размер текста */
+
+      line-height: 1.4;
+      /* Межстрочный интервал */
+
+      color: black;
+
+      display: grid;
+      /* GRID для центрирования */
+
+      place-items: center;
+      /* Центрируем текст */
+
+      text-align: center;
+      /* Текст по центру */
+    }
+
+    /* ================= АДАПТАЦИЯ ПОД ПЛАНШЕТ ================= */
+
+    max-width: 768px{
+
+      .game-container{
+
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 карточки в строке */
+      }
+    }
+
+    /* ================= АДАПТАЦИЯ ПОД ТЕЛЕФОН ================= */
+
+    max-width: 480px{
+
+      .game-container{
+
+        grid-template-columns: 1fr;
+        /* 1 карточка в строке */
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ================= ЗАГОЛОВОК ================= -->
+
+  <h1>Игра: Водопад грез активен</h1>
+
+  <!-- ================= GRID КОНТЕЙНЕР ================= -->
+
+  <div class="game-container">
+
+    <!-- ================= ЛОКАЦИЯ 1 ================= -->
+
+    <div class="location-card">
+
+      <img
+        src="forest.webp"
+        alt="Локация 1"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Древний лес с таинственными тропами.
+
+      </div>
+
+    </div>
+
+    <!--
+
+
+============ ЛОКАЦИЯ 2 ================= -->
+
+    <a href="location2.html" class="location-card">
+
+      <img
+        src="болото.jpg"
+        alt="Локация 2"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Болотная топь.
+
+      </div>
+
+    </a>
+
+    <!-- ================= ЛОКАЦИЯ 3 ================= -->
+
+    <div class="location-card">
+
+      <img
+        src="кладбище.webp"
+        alt="Локация 3"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Старое кладбище.
+
+      </div>
+
+    </div>
+
+    <!-- ================= ЛОКАЦИЯ 4 ================= -->
+
+    <a href="location4.html" class="location-card">
+
+      <img
+        src="монстры.avif"
+        alt="Локация 4"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Гнездо монстров.
+
+      </div>
+
+    </a>
+
+    <!-- ================= АКТИВНАЯ ЛОКАЦИЯ 8 ================= -->
+
+    <div class="location-card">
+
+      <img
+        src="водопад.webp"
+        alt="Локация 8"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Водопад сладких грез.
+
+      </div>
+
+    </div>
+
+    <!-- ================= ЛОКАЦИЯ 6 ================= -->
+
+    <a href="location6.html" class="location-card">
+
+      <img
+        src="хижина охотника.webp"
+        alt="Локация 6"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Хижина охотника.
+
+      </div>
+
+    </a>
+
+    <!-- ================= ЛОКАЦИЯ 7 ================= -->
+
+    <div class="location-card">
+
+      <img
+        src="бухта русалок.webp"
+        alt="Локация 7"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Бухта русалок.
+
+      </div>
+
+    </div>
+
+    <!-- ================= ЛОКАЦИЯ 5 ================= -->
+
+    <a href="location8.html" class="location-card">
+
+      <img
+        src="лагерь разбойников.avif"
+        alt="Локация 5"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Лагерь разбойников.
+
+      </div>
+
+    </a>
+
+    <!-- ================= ЛОКАЦИЯ 9 ================= -->
+
+    <div class="location-card">
+
+      <img
+        src="клад.avif"
+        alt="Локация 9"
+        class="location-image"
+      >
+
+      <div class="location-description">
+
+        Клад.
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html> =====
